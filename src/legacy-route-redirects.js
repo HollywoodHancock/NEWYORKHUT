@@ -59,5 +59,21 @@ export const LEGACY_ROUTE_REDIRECTS = new Map([
   [
     "/irp-vs-ny-hut",
     "/learn/irp-apportioned-registration"
+  ],
+  [
+    "/ny-hut-apportioned-vehicles",
+    "/learn/irp-apportioned-registration"
+  ],
+  [
+    "/who-needs-ny-hut",
+    "/learn/who-needs-a-new-york-hut-permit"
+  ],
+  [
+    "/ny-hut-eligibility-checker",
+    "/tools/eligibility-checker"
+  ],
+  [
+    "/learning-center/who-needs-a-new-york-hut-permit",
+    "/learn/who-needs-a-new-york-hut-permit"
   ]
 ]);
