@@ -75,5 +75,29 @@ export const LEGACY_ROUTE_REDIRECTS = new Map([
   [
     "/learning-center/who-needs-a-new-york-hut-permit",
     "/learn/who-needs-a-new-york-hut-permit"
+  ],
+  [
+    "/learn/hut-records-you-must-keep",
+    "/learn/hut-recordkeeping-requirements"
+  ],
+  [
+    "/tools/filing-deadlines",
+    "/filing/quarterly-due-dates"
+  ],
+  [
+    "/resources/registration-checklist",
+    "/tools/registration-readiness"
+  ],
+  [
+    "/exemptions/us-mail-vehicles",
+    "/exemptions-and-special-vehicles"
+  ],
+  [
+    "/new-york-hut/enforcement",
+    "/audit-and-enforcement-center"
+  ],
+  [
+    "/services/vehicle-additions",
+    "/new-york-hut/how-do-i-add-a-vehicle-to-my-hut-account"
   ]
 ]);
