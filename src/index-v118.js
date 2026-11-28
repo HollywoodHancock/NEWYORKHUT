@@ -31,6 +31,13 @@ export function restoreMissingFooter(html) {
   return withStyle.replace(/<\/body>/i, `${FOOTER}</body>`);
 }
 
+export function setSearchNoindex(html) {
+  const noindex = '<meta name="robots" content="noindex,follow">';
+  const robotsTag = /<meta\\b[^>]*\\bname=["']robots["'][^>]*>/i;
+  if (robotsTag.test(html)) return html.replace(robotsTag, noindex);
+  return html.replace(/<\\/head>/i, noindex + '</head>');
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -58,7 +65,9 @@ export default {
       return new Response(result.xml, {status:200, headers});
     }
     if (response.status === 200 && type.includes('text/html')) {
-      return new Response(reconcileEducationalLinks(restoreMissingFooter(await response.text())), {
+      const html = reconcileEducationalLinks(restoreMissingFooter(await response.text()));
+      const output = path === '/search' ? setSearchNoindex(html) : html;
+      return new Response(output, {
         status: response.status, statusText: response.statusText, headers
       });
     }

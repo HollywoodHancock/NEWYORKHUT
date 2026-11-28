@@ -5,7 +5,7 @@ import {CONSOLIDATION_REDIRECTS} from '../src/seo-consolidation.js';
 import {RECOVERY_PATHS} from './search-recovery-pages.mjs';
 
 const base = process.env.SITE_URL || 'https://newyorkhut.com';
-const routes = [...new Set(['/', '/learn', '/tools', '/services', '/new-york-hut-guide', '/form-tmt-1-ny-hut', '/terms', '/privacy-policy', ...CORE_GUIDES.keys(), ...RECOVERY_PATHS])];
+const routes = [...new Set(['/', '/learn', '/tools', '/services', '/search', '/new-york-hut-guide', '/form-tmt-1-ny-hut', '/terms', '/privacy-policy', ...CORE_GUIDES.keys(), ...RECOVERY_PATHS])];
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const entry = fs.readFileSync('src/index.js', 'utf8');
 const targetMatch = entry.match(/import\s+site\s+from\s+['"]\.\/(index-v(\d+)\.js)['"]/);
@@ -68,11 +68,18 @@ for (const route of routes) {
     const count = (body.match(pattern) || []).length;
     if (count !== 1) throw new Error(`${route} expected one ${label}, found ${count}`);
   }
-  if (/\bnoindex\b/i.test(response.headers.get('x-robots-tag') ?? '')) throw new Error(`${route} has a noindex response header`);
+  const shouldNoindex = route === '/search';
+  const robotsHeader = response.headers.get('x-robots-tag') ?? '';
+  if (shouldNoindex ? !/\bnoindex\b/i.test(robotsHeader) : /\bnoindex\b/i.test(robotsHeader)) {
+    throw new Error(`${route} has unexpected X-Robots-Tag: ${robotsHeader}`);
+  }
   const canonicalTag = body.match(/<link\b[^>]*\brel=["']canonical["'][^>]*>/i)?.[0];
   const canonical = canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1];
   if (canonical !== `${base}${route}`) throw new Error(`${route} has unexpected canonical ${canonical}`);
-  if (/<meta\b[^>]*name=["']robots["'][^>]*noindex/i.test(body)) throw new Error(`${route} has a noindex meta tag`);
+  const robotsMeta = body.match(/<meta\b[^>]*name=["']robots["'][^>]*>/i)?.[0] ?? '';
+  if (shouldNoindex ? !/\bnoindex\b/i.test(robotsMeta) : /\bnoindex\b/i.test(robotsMeta)) {
+    throw new Error(`${route} has unexpected robots meta: ${robotsMeta || '(missing)'}`);
+  }
   console.log(`PASS ${route}`);
 }
 
