@@ -73,6 +73,10 @@ export const LEGACY_ROUTE_REDIRECTS = new Map([
     "/tools/eligibility-checker"
   ],
   [
+    "/tools/hut-permit-requirement",
+    "/tools/eligibility-checker"
+  ],
+  [
     "/learning-center/who-needs-a-new-york-hut-permit",
     "/learn/who-needs-a-new-york-hut-permit"
   ],
