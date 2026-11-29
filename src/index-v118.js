@@ -40,9 +40,21 @@ export function restoreMissingFooter(html) {
 
 export function setSearchNoindex(html) {
   const noindex = '<meta name="robots" content="noindex,follow">';
-  const robotsTag = /<meta\\b[^>]*\\bname=["']robots["'][^>]*>/i;
-  if (robotsTag.test(html)) return html.replace(robotsTag, noindex);
-  return html.replace(/<\\/head>/i, noindex + '</head>');
+  const lower = html.toLowerCase();
+  const doubleQuoteAt = lower.indexOf('name="robots"');
+  const singleQuoteAt = lower.indexOf("name='robots'");
+  const positions = [doubleQuoteAt, singleQuoteAt].filter(n => n >= 0);
+  if (positions.length) {
+    const nameAt = Math.min(...positions);
+    const metaStart = lower.lastIndexOf("<meta", nameAt);
+    const tagEnd = lower.indexOf(">", nameAt);
+    if (metaStart >= 0 && tagEnd >= 0) {
+      return html.slice(0, metaStart) + noindex + html.slice(tagEnd + 1);
+    }
+  }
+  const headEnd = lower.indexOf("</head>");
+  if (headEnd < 0) return html;
+  return html.slice(0, headEnd) + noindex + html.slice(headEnd);
 }
 
 export default {
