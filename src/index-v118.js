@@ -26,9 +26,16 @@ const FOOTER = `<footer id="nyh47-footer" class="nyh118-footer"><div class="nyh1
 </div><div class="nyh118-bottom">Independent educational resource—not a New York State agency.</div></div></footer>`;
 
 export function restoreMissingFooter(html) {
-  if (/<footer\b/i.test(html) || !/<\/body>/i.test(html)) return html;
-  const withStyle = html.replace(/<\/head>/i, `${FOOTER_STYLE}</head>`);
-  return withStyle.replace(/<\/body>/i, `${FOOTER}</body>`);
+  const lower = html.toLowerCase();
+  if (lower.includes("<footer") || !lower.includes("</body>")) return html;
+  const headEnd = lower.indexOf("</head>");
+  const withStyle = headEnd < 0
+    ? html
+    : html.slice(0, headEnd) + FOOTER_STYLE + html.slice(headEnd);
+  const bodyEnd = withStyle.toLowerCase().indexOf("</body>");
+  return bodyEnd < 0
+    ? withStyle
+    : withStyle.slice(0, bodyEnd) + FOOTER + withStyle.slice(bodyEnd);
 }
 
 export function setSearchNoindex(html) {
