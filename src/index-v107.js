@@ -6,7 +6,7 @@ const FEATURE = 'expanded-intent-specific-funnel-v107';
 // Pages not already covered by v106. These remain informational on NewYorkHUT.com
 // while their commercial handoff points to the most relevant NYHUT.com service page.
 const DESTINATIONS = new Map([
-  ['/', ['/ny-hut-permit', 'Apply for a New York HUT permit']],
+  ['/', ['/ny-hut-permit', 'Start Your Permit']],
   ['/ifta-vs-ny-hut', ['/ny-hut-permit', 'Apply for a New York HUT permit']],
   ['/irp-vs-ny-hut', ['/ny-hut-permit', 'Apply for a New York HUT permit']],
   ['/ny-hut-gross-weight-calculator', ['/ny-hut-permit', 'Apply for a New York HUT permit']],
