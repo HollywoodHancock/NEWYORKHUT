@@ -69,3 +69,23 @@ test('every historically clicked path survives with a self-canonical and a direc
     }
   }
 });
+
+test('homepage links to all twelve restored resources without redirects', async () => {
+  const html = await (await fetchPage('/')).text();
+  const block = html.split('id="hut-resources"')[1].split('</section>')[0];
+  for (const path of ['/hut-registration-center',
+    '/cost',
+    '/vehicles/box-trucks',
+    '/new-york-hut/what-are-25th-series-hut-credentials',
+    '/mt-903-filing-center',
+    '/filing/quarterly-due-dates',
+    '/cost/late-filing',
+    '/vehicle-lifecycle',
+    '/new-york-hut/how-do-i-change-a-license-plate-on-a-hut-credential',
+    '/new-york-hut/how-do-i-remove-or-cancel-a-hut-vehicle',
+    '/learn/lost-hut-certificate',
+    '/learn/lost-or-damaged-hut-decal']) {
+    assert.ok(block.includes(`href="${path}"`), path);
+    assert.equal((await fetchPage(path)).status, 200, path);
+  }
+});
