@@ -33,9 +33,10 @@ export const CORE_GUIDES = new Map([
     category: 'New York Highway Use Tax',
     description: 'Find the official NY OSCAR login, check whether you need a Business Online Services account and see what changes for HUT permits and decals in spring 2027.',
     sourceCheckDate: '2026-12-21',
-    answer: 'For now, use the current New York OSCAR sign-in. In spring 2027, New York plans to move HUT, AFC and IFTA registration services into Business Online Services. The state has not announced the exact date.',
+    answer: 'Need a New York HUT permit? NYHUT.com offers paid assistance with HUT registrations, temporary trip permits and decal requests. If you manage your own account, the current OSCAR login is below. New York plans to move OSCAR to Business Online Services in spring 2027.',
+    introCta: 'Get your NY HUT permit at NYHUT.com',
     sections: [
-      section('login', 'Where do I sign in today?', `<p><strong>${link(SOURCES.oscar[0], 'Open the official New York OSCAR login')}</strong> for current carrier registration services. Enter your state credentials only on the state website. NewYorkHUT.com is an independent guide.</p><p>After the move, the existing OSCAR homepage will redirect you to ${link(SOURCES.online[0], 'New York State Online Services')}. Look for <strong>Motor Carrier Registrations – OSCAR</strong> there.</p>`),
+      section('login', 'Where do I sign in today?', `<p>To manage your own registration, use the ${link(SOURCES.oscar[0], 'official New York OSCAR login')}. Enter your state credentials only on the state website. NewYorkHUT.com is an independent guide.</p><p>After the move, the existing OSCAR homepage will redirect you to ${link(SOURCES.online[0], 'New York State Online Services')}. Look for <strong>Motor Carrier Registrations – OSCAR</strong> there.</p>`),
       section('account', 'Do I already have the right account?', `<p>If you already use Web File for your business returns, New York says you have the Business Online Services account you need. If someone else files for you, check with your business administrator before creating another account.</p><p>If your business only uses OSCAR, check whether it has a Business account and create one through Online Services if needed. Each person should use an individual login. Most HUT and IFTA profile details will transfer automatically.</p>`),
       section('bureau', 'Will my permit service still have access?', `<p>Existing OSCAR authorizations will carry over. A bureau with granted access can register and renew vehicles. A restricted bureau cannot transact. New York separately allows approved bureaus without carrier authorization to request HUT trip certificates and IFTA trip permits only. A bureau cannot cancel your HUT registration.</p>`),
       section('registration', 'What changes for new accounts and fleets?', `<p>When the new application opens, carriers can create profiles online. New York will retire TMT-39 and offer a revised TMT-1 paper option with a service bureau permission field. Until then, follow the current ${link('/learn/how-to-register-for-new-york-hut','HUT registration guidance')}.</p><p>Fleet operators will be able to register or renew more than 25 vehicles in a transaction and reprint eligible online documents for up to three years.</p>`),
@@ -44,7 +45,7 @@ export const CORE_GUIDES = new Map([
     ],
     sources: ['migration','oscar','online'],
     related: [['/new-york-hut-guide','New York HUT permit guide'],['/mt-903-filing-center','HUT returns and Web File']],
-    cta: ['https://nyhut.com/ny-hut-permit','Get independent permit assistance at NYHUT.com']
+    cta: ['https://nyhut.com/ny-hut-permit','Get your NY HUT permit at NYHUT.com']
   }],
   ['/new-york-hut-guide', {
     title: 'New York HUT Permit Guide: Requirements, Cost & Registration',
@@ -64,6 +65,7 @@ export const CORE_GUIDES = new Map([
     ],
     sources: ['introduction', 'registration', 'trip', 'exemptions', 'filing', 'records'],
     related: [['/oscar-login', 'NY OSCAR login and 2027 changes'], ['/learn/how-to-register-for-new-york-hut', 'Registration checklist'], ['/guides/get-trip-certificate', 'Trip certificates and temporary credentials'], ['/mt-903-filing-center', 'MT-903 filing and records']],
+    introCta: 'Get your NY HUT permit at NYHUT.com',
     cta: ['https://nyhut.com/ny-hut-permit', 'Continue to NYHUT.com permit service']
   }],
   ['/learn/how-to-register-for-new-york-hut', {
@@ -101,6 +103,7 @@ export const CORE_GUIDES = new Map([
     ],
     sources: ['trip', 'registration', 'filing'],
     related: [['/learn/how-to-register-for-new-york-hut', 'Regular registration'], ['/guides/out-of-state-carriers', 'Out-of-state carriers'], ['/compare/hut-vs-ifta', 'HUT versus IFTA']],
+    introCta: 'Get temporary permit help at NYHUT.com',
     cta: ['https://nyhut.com/order?product=nyhut-temporary', 'Review temporary permit service at NYHUT.com']
   }],
   ['/learn/how-gvw-affects-your-hut-tax', {
