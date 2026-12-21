@@ -4,6 +4,9 @@ import {ADDITIONAL_GUIDES} from './additional-guides.js';
 export const SOURCE_CHECK_DATE = '2026-10-06';
 const NY = 'https://www.tax.ny.gov';
 export const SOURCES = {
+  migration: [`${NY}/online/oscar-changes.htm`, 'New York Tax Department • Spring 2027 OSCAR changes'],
+  online: [`${NY}/online/`, 'New York State Online Services'],
+  oscar: ['https://www.oscar.ny.gov/OSCR/OSCRCarrierHome', 'Official New York OSCAR sign-in'],
   renewal: [`${NY}/bus/hut/hut-renewal.htm`, 'Current HUT renewal information'],
   enforcement: [`${NY}/pubs_and_bulls/tg_bulletins/hut/enforcement_provisions.htm`, 'TB-HU-835: Enforcement provisions'],
   introduction: [`${NY}/pubs_and_bulls/tg_bulletins/hut/introduction.htm`, 'TB-HU-40: Introduction to Highway Use Tax'],
@@ -24,6 +27,25 @@ const section = (id, title, body) => ({id, title, body});
 const dueDates = `<div class="table-wrap"><table><caption>Standard quarterly HUT deadlines</caption><thead><tr><th scope="col">Reporting period</th><th scope="col">Standard deadline</th></tr></thead><tbody><tr><th scope="row">January–March</th><td>April 30</td></tr><tr><th scope="row">April–June</th><td>July 31</td></tr><tr><th scope="row">July–September</th><td>October 31</td></tr><tr><th scope="row">October–December</th><td>January 31 of the following year</td></tr></tbody></table></div><p>When the deadline is a Saturday, Sunday, or legal holiday, the return is due the next business day. Use your account’s assigned filing frequency.</p>`;
 
 export const CORE_GUIDES = new Map([
+  ['/oscar-login', {
+    title: 'NY OSCAR Login | HUT Access and Spring 2027 Changes',
+    heading: 'NY OSCAR login and the spring 2027 move',
+    category: 'New York Highway Use Tax',
+    description: 'Find the official NY OSCAR login, check whether you need a Business Online Services account and see what changes for HUT permits and decals in spring 2027.',
+    sourceCheckDate: '2026-12-21',
+    answer: 'For now, use the current New York OSCAR sign-in. In spring 2027, New York plans to move HUT, AFC and IFTA registration services into Business Online Services. The state has not announced the exact date.',
+    sections: [
+      section('login', 'Where do I sign in today?', `<p><strong>${link(SOURCES.oscar[0], 'Open the official New York OSCAR login')}</strong> for current carrier registration services. Enter your state credentials only on the state website. NewYorkHUT.com is an independent guide.</p><p>After the move, the existing OSCAR homepage will redirect you to ${link(SOURCES.online[0], 'New York State Online Services')}. Look for <strong>Motor Carrier Registrations – OSCAR</strong> there.</p>`),
+      section('account', 'Do I already have the right account?', `<p>If you already use Web File for your business returns, New York says you have the Business Online Services account you need. If someone else files for you, check with your business administrator before creating another account.</p><p>If your business only uses OSCAR, check whether it has a Business account and create one through Online Services if needed. Each person should use an individual login. Most HUT and IFTA profile details will transfer automatically.</p>`),
+      section('bureau', 'Will my permit service still have access?', `<p>Existing OSCAR authorizations will carry over. A bureau with granted access can register and renew vehicles. A restricted bureau cannot transact. New York separately allows approved bureaus without carrier authorization to request HUT trip certificates and IFTA trip permits only. A bureau cannot cancel your HUT registration.</p>`),
+      section('registration', 'What changes for new accounts and fleets?', `<p>When the new application opens, carriers can create profiles online. New York will retire TMT-39 and offer a revised TMT-1 paper option with a service bureau permission field. Until then, follow the current ${link('/learn/how-to-register-for-new-york-hut','HUT registration guidance')}.</p><p>Fleet operators will be able to register or renew more than 25 vehicles in a transaction and reprint eligible online documents for up to three years.</p>`),
+      section('decals', 'Do I need to replace my 25th-series decals?', `<p>No. Keep using them on listed vehicles until the next series. Once the new system launches, current-series decals can go on any vehicle listed on your certificate. Keep license plates current in OSCAR. If you replaced a plate, compare the new number with your vehicle record.</p>`),
+      section('trips', 'What if I need a trip certificate?', `<p>The new application will accept requests for 72-hour HUT trip certificates and IFTA trip permits. These and temporary credentials will require bank direct debit or credit card payment. New York lists a 2.2% card fee for Tax Department transactions.</p><p>Traveling before the move? Review the ${link('/guides/get-trip-certificate','current trip certificate rules')} and check the dates printed on your credential.</p>`)
+    ],
+    sources: ['migration','oscar','online'],
+    related: [['/new-york-hut-guide','New York HUT permit guide'],['/mt-903-filing-center','HUT returns and Web File']],
+    cta: ['https://nyhut.com/ny-hut-permit','Get independent permit assistance at NYHUT.com']
+  }],
   ['/new-york-hut-guide', {
     title: 'New York HUT Permit Guide: Requirements, Cost & Registration',
     heading: 'New York HUT Permit: Complete Guide',
@@ -41,7 +63,7 @@ export const CORE_GUIDES = new Map([
       section('examples', 'Two practical starting points', `<p><strong>Recurring interstate tractor-trailer trips:</strong> Check HUT eligibility using the full combination and maximum load, register the correct vehicle under the correct carrier, and establish mileage and return controls.</p><p><strong>One qualifying occasional delivery:</strong> Check trip-certificate eligibility, the carrier’s annual count, cargo, and printed expiry before choosing a trip certificate. One trip does not automatically mean no HUT requirement.</p><p>These examples illustrate the decision process; they are not accounts of individual customers. For an application axle field, see the ${link('/ny-hut-axle-count', 'power-unit axle-count guide')}.</p>`)
     ],
     sources: ['introduction', 'registration', 'trip', 'exemptions', 'filing', 'records'],
-    related: [['/learn/how-to-register-for-new-york-hut', 'Registration checklist'], ['/guides/get-trip-certificate', 'Trip certificates and temporary credentials'], ['/mt-903-filing-center', 'MT-903 filing and records']],
+    related: [['/oscar-login', 'NY OSCAR login and 2027 changes'], ['/learn/how-to-register-for-new-york-hut', 'Registration checklist'], ['/guides/get-trip-certificate', 'Trip certificates and temporary credentials'], ['/mt-903-filing-center', 'MT-903 filing and records']],
     cta: ['https://nyhut.com/ny-hut-permit', 'Continue to NYHUT.com permit service']
   }],
   ['/learn/how-to-register-for-new-york-hut', {
@@ -61,7 +83,7 @@ export const CORE_GUIDES = new Map([
       section('after-registration', 'Costs and continuing obligations', `<p>The state’s regular certificate and decal fee is $1.50 per vehicle; permit-service charges are additional. Check the actual service selection and total before paying. State approval and document issuance determine when you can use the credential.</p><p>Regular HUT/AFC certificate holders have return obligations even when no tax is due. Registration does not pay future mileage tax or close an old account. Use the ${link('/mt-903-filing-center', 'MT-903 filing center')} to prepare mileage, toll support, and the assigned reporting period.</p><p><strong>Example:</strong> If an existing carrier adds a second tractor, check the existing account, register that tractor’s VIN, review its issued credential, and add it to vehicle-level mileage records. Do not treat the first tractor’s decal as coverage for both.</p>`)
     ],
     sources: ['registration', 'account', 'application', 'decals', 'filing'],
-    related: [['/new-york-hut-guide', 'Complete permit guide'], ['/form-tmt-1-ny-hut', 'Form TMT-1'], ['/learn/new-york-hut-certificate-of-registration', 'Certificate and decal guidance'], ['/vehicles/box-trucks', 'HUT requirements for box trucks'], ['/new-york-hut/how-do-i-add-a-vehicle-to-my-hut-account', 'Add a vehicle to an existing account']],
+    related: [['/oscar-login', 'Where to sign in to OSCAR'], ['/new-york-hut-guide', 'Complete permit guide'], ['/form-tmt-1-ny-hut', 'Form TMT-1'], ['/learn/new-york-hut-certificate-of-registration', 'Certificate and decal guidance'], ['/vehicles/box-trucks', 'HUT requirements for box trucks'], ['/new-york-hut/how-do-i-add-a-vehicle-to-my-hut-account', 'Add a vehicle to an existing account']],
     cta: ['https://nyhut.com/ny-hut-permit', 'Prepare a HUT registration at NYHUT.com']
   }],
   ['/guides/get-trip-certificate', {
