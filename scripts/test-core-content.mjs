@@ -10,7 +10,7 @@ const env = {ASSETS:{fetch:async()=>new Response('Not found',{status:404})}};
 const get = path => worker.fetch(new Request(origin + path), env, {});
 
 test('reviewed merges resolve directly to useful indexed destinations on every host variant', async () => {
-  assert.equal(CONSOLIDATION_REDIRECTS.size, 28);
+  assert.equal(CONSOLIDATION_REDIRECTS.size, 35);
   for (const [source, target] of CONSOLIDATION_REDIRECTS) {
     assert.equal(canonicalPath(target), target, source);
     for (const host of [origin, 'http://www.newyorkhut.com', 'https://www.newyorkhut.com']) {

@@ -1,6 +1,6 @@
 import site from './index-v118.js';
 
-const DEPLOYMENT_MARKER = 'v118-knowledge-recovery-2026-11-12';
+const DEPLOYMENT_MARKER = 'v118-year-end-seo-2026-12-24';
 
 export default {
   async fetch(request, env, ctx) {
@@ -32,7 +32,8 @@ export default {
           coreGuidesSourceCheck: '2026-10-06',
           improvedCorePages: 12,
           additionalGuidesSourceCheck: '2026-10-13',
-          reviewedContentMerges: 28
+          reviewedContentMerges: 35,
+          yearEndRelease: {date: "2026-12-24", newConsolidations: 7, oscarGuide: "/oscar-login"}
         },
         sitemap: {
           route: '/sitemap.xml',

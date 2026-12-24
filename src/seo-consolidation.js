@@ -116,7 +116,15 @@ export const CONSOLIDATION_REDIRECTS = new Map([
   [
     "/learn/mt-903-filing-deadlines-and-frequency",
     "/filing/quarterly-due-dates"
-  ]
+  ],
+  // Year-end 2026 reviewed duplicate questions; retain useful details at the destinations.
+  ["/faq/farm-exemption", "/learn/new-york-hut-farm-vehicle-exemption"],
+  ["/exemptions/farm-vehicles", "/learn/new-york-hut-farm-vehicle-exemption"],
+  ["/learn/lost-new-york-hut-certificate", "/learn/lost-hut-certificate"],
+  ["/learn/lost-new-york-hut-decal", "/learn/lost-or-damaged-hut-decal"],
+  ["/filing/zero-activity-returns", "/learn/amended-final-and-no-activity-mt-903-returns"],
+  ["/faq/no-miles-return", "/learn/amended-final-and-no-activity-mt-903-returns"],
+  ["/faq/who-needs-hut", "/learn/who-needs-a-new-york-hut-permit"]
 ]);
 
 export const EDUCATIONAL_REDIRECTS = new Map([
