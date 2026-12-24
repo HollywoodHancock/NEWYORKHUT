@@ -26,3 +26,6 @@ Keep /oscar-login as the single 2027 transition guide with an updated source che
 
 ## Verification
 Existing 31 functional tests and dedicated year-end test cover historical routes, direct redirects, all sitemap families and updated guides. Build and live smoke checks must pass; verify deployment marker `v118-year-end-seo-2026-12-24`. Recheck Search Console after one and two weeks, then twice weekly through Jan 31. Prioritize sitemap-known pages (68 of 75 indexed), OSCAR canonical/indexing, queries such as NY HUT login and NY HUT permit, organic impressions and clicks; report lag and seasonality. Do not treat all excluded URLs as errors.
+
+## Same-day correction: service assistance first (owner direction)
+Supersedes the original decision to put the state login first. The existing /oscar-login URL, title, H1, canonical and 2027 facts remain intact. Lead with paid NYHUT.com permit assistance and the service bureau workflow; the primary CTA goes to https://nyhut.com/ny-hut-permit. State login transition context follows the core topics, with direct state login only in the official source references. The homepage notice points to the guide as a permit assistance resource. No changes to redirects, sitemaps, other educational guides or commerce flow. Dedicated regression test enforces the CTA, section order and reference-only login link.

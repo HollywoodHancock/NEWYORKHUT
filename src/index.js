@@ -1,6 +1,6 @@
 import site from './index-v118.js';
 
-const DEPLOYMENT_MARKER = 'v118-year-end-seo-2026-12-24';
+const DEPLOYMENT_MARKER = 'v118-oscar-assistance-2026-12-24';
 
 export default {
   async fetch(request, env, ctx) {

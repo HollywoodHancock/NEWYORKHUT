@@ -49,7 +49,17 @@ test('spring 2027 guide retains current state login, transition details, and com
  assert.match(home,/id="oscar-update"/);
  assert.match(home,/href="\/oscar-login"[^>]*>Read the 2027 NY HUT changes/);
  const guide=await (await get('/oscar-login')).text();
- assert.ok(guide.indexOf('id="login"')<guide.indexOf('id="decals"'));
+ const bureauAt=guide.indexOf('id="bureau"'), loginAt=guide.indexOf('id="login"'), officialAt=guide.indexOf('id="official-sources"');
+ assert.ok(bureauAt>=0 && bureauAt<guide.indexOf('id="decals"') && bureauAt<loginAt && loginAt<officialAt);
+ const heroCta=guide.match(/<p class="hero-cta"><a class="cta" href="([^"]+)">([^<]+)<\/a>/);
+ assert.ok(heroCta, 'Primary hero CTA exists');
+ assert.match(heroCta[1], /^https:\/\/nyhut\.com\/ny-hut-permit\?/);
+ assert.equal(heroCta[2], 'Start your NY HUT permit request');
+ assert.match(guide.slice(bureauAt,loginAt),/Get help with your New York HUT registration/);
+ assert.doesNotMatch(guide.slice(guide.indexOf('<main'),officialAt), /href="https?:\/\/(?:www\.)?oscar\.ny\.gov\//i, 'Direct official login link belongs only in references');
+ assert.match(guide.slice(officialAt), /href="https?:\/\/(?:www\.)?oscar\.ny\.gov\//i);
+ assert.match(home,/Read the 2027 NY HUT changes and permit assistance guide/);
+
  for(const needle of ['spring 2027','TMT-39','Business Online Services','25th-series','72-hour','https://www.tax.ny.gov/online/oscar-changes.htm','https://nyhut.com/ny-hut-permit'])assert.ok(guide.includes(needle),needle);
  assert.match(guide,/has not given an exact date/);
  const main=await (await get('/new-york-hut-guide')).text();
