@@ -1,4 +1,5 @@
 import site from './index-v117.js';
+import {applyBrandHeader, DESKTOP_BANNER, MOBILE_BANNER, serveBrandAsset} from './brand-header.js';
 import {LEGACY_SITEMAP_PATHS} from './legacy-sitemaps.js';
 import {CORE_GUIDES, renderCoreGuide} from './content/core-guides.js';
 import {EDUCATIONAL_REDIRECTS, canonicalPath, reconcileEducationalLinks, reconcileConsolidatedSitemap} from './seo-consolidation.js';
@@ -61,6 +62,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '') || '/';
+    if (path === DESKTOP_BANNER || path === MOBILE_BANNER) return serveBrandAsset(request, env);
     const target = canonicalPath(path);
     // Resolve reviewed aliases before the historical handlers and host redirect.
     // Keep a single hop, including HTTP/www and trailing-slash variants.
@@ -85,7 +87,7 @@ export default {
     }
     if (response.status === 200 && type.includes('text/html')) {
       const html = reconcileEducationalLinks(restoreMissingFooter(await response.text()));
-      const output = path === '/search' ? setSearchNoindex(html) : html;
+      const output = applyBrandHeader(path === '/search' ? setSearchNoindex(html) : html, path);
       return new Response(output, {
         status: response.status, statusText: response.statusText, headers
       });
