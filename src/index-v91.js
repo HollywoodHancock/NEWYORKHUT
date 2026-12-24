@@ -63,17 +63,19 @@ const ARTICLES={
     sections:[
       ['Verify the vehicle record','Confirm the carrier name, HUT account, VIN, plate, and registered weight before requesting a replacement.'],
       ['Request a replacement certificate','Use the authorized replacement process and retain the confirmation. Do not alter, recreate, or transfer a certificate from another vehicle.'],
-      ['Confirm before dispatch','Verify that the replacement credential matches the vehicle and that any related decal remains valid and properly assigned.']
+      ['Confirm before dispatch','Verify that the replacement credential matches the vehicle and that any related decal remains valid and properly assigned. Confirm with New York whether operation is permitted while the replacement is pending.'],
+      ['Official guidance and account access','Review the <a href="https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/hut/certificate_of_registration.htm">New York certificate of registration bulletin</a> and <a href="/oscar-login">current OSCAR login and spring 2027 changes</a>.']
     ]
   },
   '/learn/lost-or-damaged-hut-decal':{
     title:'Lost or Damaged New York HUT Decal',
     description:'Learn how to replace a lost, stolen, unreadable, or damaged New York HUT decal and document the replacement for the correct vehicle.',
-    intro:'A HUT decal is vehicle-specific and should remain legible and properly assigned. A missing or damaged decal requires the authorized replacement process rather than reuse of another vehicle’s decal.',
+    intro:'Under the rules in effect today, a HUT decal is vehicle-specific and should remain legible and properly assigned. A missing or damaged decal requires the authorized replacement process, not reuse of another vehicle’s decal.',
     sections:[
       ['Document the problem','Record whether the decal was lost, stolen, destroyed, damaged, or unreadable and confirm the vehicle’s VIN, plate, and HUT certificate information.'],
       ['Request the correct replacement','Use the official replacement process for the exact vehicle. Do not move a decal from another truck or create an unofficial substitute.'],
-      ['Update the vehicle file','Retain the replacement request, issuance confirmation, and installation date with the vehicle’s HUT records.']
+      ['Update the vehicle file','Retain the replacement request, issuance confirmation, and installation date with the vehicle’s HUT records. Install the replacement on the correct vehicle; confirm whether operation is permitted while it is pending.'],
+      ['Spring 2027 decal changes','After the new OSCAR system launches, New York plans to allow current-series decals to be used on vehicles listed on the carrier’s certificate. Until then follow today’s rules. See the <a href="/oscar-login">2027 OSCAR and HUT decal update</a> and <a href="https://www.tax.ny.gov/online/oscar-changes.htm">official state announcement</a>.']
     ]
   }
 };

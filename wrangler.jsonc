@@ -10,7 +10,7 @@
     "run_worker_first": true
   },
   "vars": {
-    "DEPLOY_RELEASE": "v118-knowledge-recovery-2026-11-12"
+    "DEPLOY_RELEASE": "v118-year-end-seo-2026-12-24"
   },
   "observability": {
     "enabled": true
